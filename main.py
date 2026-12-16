@@ -14,9 +14,9 @@ LINE = (
 
 def main() -> None:
     assert 1 <= len(LINE) <= 140, len(LINE)
-    out_dir = "/output" if os.path.isdir("/output") or os.access("/", os.W_OK) else "output"
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+    path = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
         f.write(LINE)
     print(LINE)
 
